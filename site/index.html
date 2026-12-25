@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The March of Kings — an interactive lordship novel. Inherit Highbarrow Keep, command your vassals, forge a marriage alliance, and hold the March of Oakhaven through winter siege.">
+  <meta name="theme-color" content="#110f10">
+  <title>The March of Kings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="book-shell">
+    <header id="hud" class="hud">
+      <div class="hud-brand">
+        <span id="hud-title" class="hud-title">The March of Kings</span>
+        <span id="hud-chapter" class="hud-chapter">Chronicle</span>
+      </div>
+      <div class="hud-actions">
+        <button
+          id="btn-stats-toggle"
+          class="hud-btn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="stat-panel"
+        >Ledger</button>
+        <button
+          id="btn-restart-top"
+          class="hud-btn hud-btn-ghost"
+          type="button"
+        >Restart</button>
+      </div>
+    </header>
+
+    <section id="stat-panel" class="stat-panel" aria-label="Lordship Ledger">
+      <div class="stat-grid">
+        <div class="stat-card" data-stat="treasury">
+          <span class="stat-name">Treasury</span>
+          <span id="stat-treasury" class="stat-value">120</span>
+        </div>
+        <div class="stat-card" data-stat="vassals">
+          <span class="stat-name">Vassals</span>
+          <span id="stat-vassals" class="stat-value">40</span>
+        </div>
+        <div class="stat-card" data-stat="army">
+          <span class="stat-name">Army</span>
+          <span id="stat-army" class="stat-value">120</span>
+        </div>
+        <div class="stat-card" data-stat="renown">
+          <span class="stat-name">Renown</span>
+          <span id="stat-renown" class="stat-value">20</span>
+        </div>
+      </div>
+      <div id="status-flags" class="status-flags" aria-label="Active decrees and oaths"></div>
+    </section>
+
+    <main id="reader" class="reader">
+      <section id="screen-title" class="screen screen-title" aria-labelledby="cover-title">
+        <div class="cover-frame">
+          <div class="cover-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6L52 14V31C52 44.5 43.2 53.6 32 58C20.8 53.6 12 44.5 12 31V14L32 6Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M32 13L45 18.5V30.5C45 40.2 39 46.8 32 50.2C25 46.8 19 40.2 19 30.5V18.5L32 13Z" stroke="#9e1b2c" stroke-width="1.4"/>
+              <path d="M32 19V43M24 27H40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="cover-kicker">An Interactive Chronicle of Lordship</p>
+          <h1 id="cover-title" class="cover-title">The March of Kings</h1>
+          <p class="cover-subtitle">Highbarrow Keep &bull; The March of Oakhaven</p>
+          <div class="cover-rule" aria-hidden="true"></div>
+          <p class="cover-blurb">
+            Winter fever has claimed Warden Halvard. Before the snows seal the Ashen Pass,
+            you must answer restless marsh-lords, mend your walls, choose a marriage alliance,
+            and hold Highbarrow Keep against the Iron Vale.
+          </p>
+          <div class="cover-actions">
+            <button id="btn-start" class="btn btn-primary" type="button">Begin Your Reign</button>
+            <button id="btn-resume" class="btn btn-secondary" type="button" hidden>
+              Resume Chronicle <span id="resume-meta" class="resume-meta"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-chapter" class="screen screen-chapter" hidden aria-live="polite">
+        <div id="feedback-banner" class="feedback-banner" hidden>
+          <p id="feedback-summary" class="feedback-summary"></p>
+          <div id="feedback-deltas" class="feedback-deltas"></div>
+        </div>
+
+        <header class="chapter-header">
+          <p id="chapter-kicker" class="chapter-kicker"></p>
+          <h2 id="chapter-title" class="chapter-title"></h2>
+          <p id="chapter-subtitle" class="chapter-subtitle"></p>
+          <div class="chapter-rule" aria-hidden="true"></div>
+        </header>
+
+        <article id="chapter-prose" class="prose"></article>
+
+        <section id="choices-section" class="choices-section" aria-label="Decisions">
+          <p id="choice-prompt" class="choice-prompt"></p>
+          <div id="choices-list" class="choices-list"></div>
+        </section>
+      </section>
+
+      <section id="screen-ending" class="screen screen-ending" hidden aria-live="polite">
+        <header class="ending-header">
+          <p id="ending-badge" class="ending-badge"></p>
+          <h2 id="ending-title" class="ending-title"></h2>
+          <p id="ending-subtitle" class="ending-subtitle"></p>
+          <div class="chapter-rule" aria-hidden="true"></div>
+        </header>
+
+        <article id="ending-prose" class="prose"></article>
+
+        <section id="ending-chronicle" class="ending-chronicle" aria-label="Final Ledger">
+          <h3 class="chronicle-heading">Final Ledger of Oakhaven</h3>
+          <div id="ending-stats" class="ending-stats"></div>
+          <div id="ending-flags" class="ending-flags"></div>
+        </section>
+
+        <div class="ending-actions">
+          <button id="btn-restart-ending" class="btn btn-primary" type="button">Begin a New Reign</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="book-footer">
+      <p>The March of Kings &mdash; Chronicle autosaved locally in your browser.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
