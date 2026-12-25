@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "theme": {
+    "primary": "#110f10",
+    "accent": "#9e1b2c",
+    "surface": "#181416",
+    "text": "#e8e0d5"
+  },
+  "meta": {
+    "title": "The March of Kings",
+    "description": "The March of Kings — an interactive lordship novel. Inherit Highbarrow Keep, command your vassals, forge a marriage alliance, and hold the March of Oakhaven through winter siege."
+  },
+  "hero": {
+    "headline": "The March of Kings",
+    "subheadline": "Highbarrow Keep · The March of Oakhaven",
+    "cta_label": "Begin Your Reign",
+    "cta_href": "#screen-chapter",
+    "image": ""
+  },
+  "sections": [
+    {
+      "id": "ledger",
+      "type": "stats",
+      "heading": "Lordship Ledger",
+      "items": [
+        {
+          "id": "treasury",
+          "name": "Treasury",
+          "price": "120",
+          "description": "Coin in the vaults of Highbarrow Keep for walls, grain, dowries, and sellswords.",
+          "image": ""
+        },
+        {
+          "id": "vassals",
+          "name": "Vassals",
+          "price": "40",
+          "description": "Loyalty of the river and hill houses across the March of Oakhaven.",
+          "image": ""
+        },
+        {
+          "id": "army",
+          "name": "Army",
+          "price": "120",
+          "description": "Spears, archers, and levies sworn to defend the Ashen Pass.",
+          "image": ""
+        },
+        {
+          "id": "renown",
+          "name": "Renown",
+          "price": "20",
+          "description": "Your standing among frontier lords and the distant royal court.",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "id": "chronicle",
+      "type": "story",
+      "heading": "Eight Chapters & Three Endings",
+      "items": [
+        {
+          "id": "warden",
+          "name": "Warden of Oakhaven",
+          "price": "Hold the March",
+          "description": "Survive the winter siege of Duke Malrik and secure your father's seat.",
+          "image": ""
+        },
+        {
+          "id": "sovereign",
+          "name": "Sovereign of the Pass",
+          "price": "New Power",
+          "description": "Claim the crown of the frontier with overwhelming renown and steel.",
+          "image": ""
+        },
+        {
+          "id": "exile",
+          "name": "Exile of Highbarrow",
+          "price": "Lose the March",
+          "description": "Yield the keep or see your banner broken before spring.",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "note": "The March of Kings — Chronicle autosaved locally in your browser."
+  }
+}
